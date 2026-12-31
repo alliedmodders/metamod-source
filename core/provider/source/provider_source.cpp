@@ -666,7 +666,7 @@ KHook::Return<bool> SourceProvider::Hook_GameInit(IServerGameDLL*)
 }
 
 #if SOURCE_ENGINE == SE_OUTBREAK
-KHook::Return<bool> SourceProvider::Hook_LevelInit(IServerGameDLL*, char const* pMapName, void* pMapEntities, char const* pOldLevel,
+KHook::Return<bool> SourceProvider::Hook_LevelInit(IServerGameDLL*, char const* pMapName, CMapEntityDataList* pMapEntities, char const* pOldLevel,
 	char const* pLandmarkName, bool loadGame, bool background)
 #else
 KHook::Return<bool> SourceProvider::Hook_LevelInit(IServerGameDLL*, char const* pMapName, char const* pMapEntities, char const* pOldLevel,
@@ -676,7 +676,7 @@ KHook::Return<bool> SourceProvider::Hook_LevelInit(IServerGameDLL*, char const* 
 	if (nullptr != m_pCallbacks)
 	{
 		// pMapEntities isn't a string on Outbreak, but the callback api is what it is
-		m_pCallbacks->OnLevelInit(pMapName, static_cast<char const*>(pMapEntities), pOldLevel, pLandmarkName, loadGame, background);
+		m_pCallbacks->OnLevelInit(pMapName, reinterpret_cast<char const*>(pMapEntities), pOldLevel, pLandmarkName, loadGame, background);
 	}
 
 	return { KHook::Action::Ignore };

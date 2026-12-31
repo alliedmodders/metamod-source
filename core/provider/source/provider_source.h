@@ -89,8 +89,8 @@ public:
 	KHook::Virtual<IServerGameDLL, bool> m_GameInit;
 	KHook::Return<bool> Hook_GameInit(IServerGameDLL*);
 #if SOURCE_ENGINE == SE_OUTBREAK
-	KHook::Virtual<IServerGameDLL, bool, char const*, void *, char const *, char const*, bool, bool> m_LevelInit;
-	KHook::Return<bool> Hook_LevelInit(IServerGameDLL*, char const* pMapName, void *pMapEntities, char const* pOldLevel,
+	KHook::Virtual<IServerGameDLL, bool, char const*, CMapEntityDataList *, char const *, char const*, bool, bool> m_LevelInit;
+	KHook::Return<bool> Hook_LevelInit(IServerGameDLL*, char const* pMapName, CMapEntityDataList *pMapEntities, char const* pOldLevel,
 		char const* pLandmarkName, bool loadGame, bool background);
 #else
 	KHook::Virtual<IServerGameDLL, bool, char const*, char const*, char const *, char const*, bool, bool> m_LevelInit;
